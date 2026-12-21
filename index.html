@@ -7,6 +7,58 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<h1>Centre spatial : alerte avant lancement</h1>
+   
+  A : min=1 et max=6 autorisent notamment un équipage de 4 personnes. 
+  H : method=post évite d'afficher le code secret dans l'adresse.
 
+    <form action="lancement.php" method="post">
+        B : type=text permet d'écrire le nom.
+        <label for="nom">Nom du responsable :</label>
+        <input type="text" id="nom" name="nom" required>
+        <br><br>
+
+        <label for="equipage">Nombre de personnes dans l'équipage :</label>
+        <input type="number" id="equipage" name="equipage" min="1" max="6" value="4" required>
+        <br><br>
+
+     E : maxlength autorise la saisie jusqu'à 8 caractères.
+        <label for="secret">Code secret (8 caractères) :</label>
+        <input type="password" id="secret" name="secret" minlength="8" maxlength="8" required>
+        <br><br>
+
+   D : le champ hidden transmet la référence même si elle n'est pas visible.
+        <input type="hidden" name="reference" value="ORB-7">
+
+        F : required empêche l'envoi si les champs obligatoires sont vides.
+      G : le pattern accepte trois majuscules, un tiret et trois chiffres.
+        <label for="mission">Code mission :</label>
+        <input type="text" id="mission" name="mission" pattern="[A-Z]{3}-[0-9]{3}" title="Format : MAR-204" required>
+        <br><br>
+
+        I : type=email avec multiple accepte deux adresses séparées par une virgule.
+        <label for="emails">E-mails des ingénieurs (séparés par une virgule) :</label>
+        <input type="email" id="emails" name="emails" multiple required>
+        <br><br>
+
+         J : la première option vide oblige à choisir une destination
+        <label for="destination">Destination :</label>
+        <select id="destination" name="destination" required>
+            <option value="">-- Choisir --</option>
+            <option value="mars">Mars</option>
+            <option value="lune">Lune</option>
+        </select>
+        <br><br>
+
+        K : type=button avec onclick affiche une alerte sans envoyer le formulaire.
+        <input type="button" value="ALERTE" onclick="alert('Alerte équipage !')">
+        <br><br>
+
+        <input type="submit" value="LANCER">
+Bouton image demandé : garder fusee.png dans le même dossier que ce fichier
+        <input type="image" src="fusee.png" alt="Lancer la fusée" width="60" height="40">
+        <input type="reset" value="Effacer">
+    </form>
 </body>
 </html>
+
